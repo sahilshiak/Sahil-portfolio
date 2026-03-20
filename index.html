@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil | Premium Video Editor Portfolio</title>
+  <style>
+    :root{
+      --bg:#07070b;
+      --bg2:#0f1118;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.10);
+      --text:#ffffff;
+      --muted:#b9c0cf;
+      --accent:#7c5cff;
+      --accent2:#22d3ee;
+      --accent3:#25d366;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(124,92,255,.25), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(34,211,238,.16), transparent 24%),
+        radial-gradient(circle at 50% 85%, rgba(37,211,102,.10), transparent 22%),
+        linear-gradient(180deg, #06070b 0%, #0b0d13 42%, #07070b 100%);
+      overflow-x:hidden;
+    }
+
+    .bg-blur{
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      overflow:hidden;
+    }
+    .orb{
+      position:absolute; border-radius:50%; filter:blur(70px); opacity:.45;
+      animation: float 12s ease-in-out infinite;
+    }
+    .orb.one{ width:280px; height:280px; background:#7c5cff; top:40px; left:-40px; }
+    .orb.two{ width:240px; height:240px; background:#22d3ee; top:180px; right:-60px; animation-delay:-4s; }
+    .orb.three{ width:220px; height:220px; background:#25d366; bottom:90px; left:45%; animation-delay:-8s; }
+
+    @keyframes float{
+      0%,100%{ transform:translateY(0px) translateX(0px) scale(1);}
+      50%{ transform:translateY(-20px) translateX(14px) scale(1.06);}
+    }
+
+    .container{ width:min(1150px, 92%); margin:0 auto; position:relative; z-index:1; }
+
+    .nav{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:22px 0;
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(12px);
+      background:rgba(7,7,11,.35);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.08em;
+    }
+    .brand-mark{
+      width:38px; height:38px; border-radius:14px;
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 10px 30px rgba(124,92,255,.35);
+      display:grid; place-items:center; font-size:15px; font-weight:900;
+    }
+    .nav a{
+      color:#e8ebf4; text-decoration:none; font-weight:600;
+    }
+    .nav-links{ display:flex; gap:22px; align-items:center; }
+    .nav-cta{
+      padding:12px 18px; border-radius:14px;
+      background:linear-gradient(135deg, var(--accent3), #6cff9d);
+      color:#07110c !important; font-weight:800 !important;
+      box-shadow:0 12px 30px rgba(37,211,102,.24);
+    }
+
+    .hero{
+      min-height:94vh; display:grid; grid-template-columns:1.1fr .9fr;
+      gap:34px; align-items:center; padding:34px 0 40px;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 16px; border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:#dbe2f3; margin-bottom:18px; font-size:14px;
+      backdrop-filter: blur(10px);
+    }
+    .pulse{
+      width:8px; height:8px; border-radius:50%;
+      background:#6cff9d; box-shadow:0 0 0 0 rgba(108,255,157,.8);
+      animation:pulse 2s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow:0 0 0 0 rgba(108,255,157,.7); }
+      70%{ box-shadow:0 0 0 10px rgba(108,255,157,0); }
+      100%{ box-shadow:0 0 0 0 rgba(108,255,157,0); }
+    }
+    h1{
+      font-size:clamp(44px,7vw,84px);
+      line-height:.95;
+      letter-spacing:-.04em;
+      margin-bottom:18px;
+    }
+    .grad{
+      background:linear-gradient(135deg, #ffffff 10%, #c8d3ff 45%, #8fdcff 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+              background-clip:text;
+              color:transparent;
+    }
+    .hero p{
+      color:var(--muted); font-size:18px; max-width:640px;
+      line-height:1.7;
+    }
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:14px; margin-top:28px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:15px 22px; border-radius:16px; text-decoration:none; font-weight:800;
+      transition:transform .22s ease, box-shadow .22s ease, opacity .22s ease;
+    }
+    .btn:hover{ transform:translateY(-3px); }
+    .btn-primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white; box-shadow:0 18px 40px rgba(124,92,255,.28);
+    }
+    .btn-secondary{
+      color:white; background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-stats{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px;
+      max-width:700px;
+    }
+    .stat{
+      padding:18px 16px; border-radius:20px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.09);
+      backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+    }
+    .stat strong{
+      display:block; font-size:24px; margin-bottom:4px;
+    }
+    .stat span{ color:var(--muted); font-size:14px; }
+
+    .showcase{
+      position:relative;
+      min-height:520px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .device{
+      width:min(430px,100%); border-radius:34px; padding:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+      backdrop-filter: blur(18px);
+      transform:rotate(5deg);
+    }
+    .screen{
+      border-radius:24px; overflow:hidden; min-height:500px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.4)),
+        linear-gradient(135deg, #7c5cff 0%, #151b2e 40%, #22d3ee 100%);
+      position:relative;
+      padding:24px;
+    }
+    .screen:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.26), transparent 18%),
+        radial-gradient(circle at 82% 80%, rgba(255,255,255,.14), transparent 20%);
+    }
+    .reel-card{
+      position:relative; z-index:1;
+      margin-top:52px;
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+    }
+    .tiny{
+      display:inline-block; padding:8px 12px; border-radius:999px;
+      background:rgba(255,255,255,.12); font-size:13px; margin-bottom:12px;
+    }
+    .screen h3{ font-size:30px; line-height:1.05; margin-bottom:10px; }
+    .screen p{ color:#eef4ff; opacity:.86; font-size:15px; line-height:1.6; }
+    .floating-chip{
+      position:absolute; padding:12px 14px; border-radius:16px;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.13);
+      backdrop-filter:blur(10px); box-shadow:var(--shadow); font-size:14px; font-weight:700;
+    }
+    .chip-one{ top:40px; left:-16px; }
+    .chip-two{ right:-20px; bottom:90px; }
+    .chip-three{ left:20px; bottom:24px; }
+
+    section{ padding:92px 0; }
+    .section-head{
+      text-align:center; margin-bottom:48px;
+    }
+    .section-head h2{
+      font-size:clamp(34px,5vw,52px); margin-bottom:12px; letter-spacing:-.04em;
+    }
+    .section-head p{
+      color:var(--muted); max-width:720px; margin:0 auto; line-height:1.7;
+    }
+
+    .work-grid{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:24px;
+    }
+    .work-card{
+      position:relative;
+      padding:28px; border-radius:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.035));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .work-card:before{
+      content:"";
+      position:absolute; top:-120px; right:-70px; width:220px; height:220px;
+      border-radius:50%; filter:blur(10px);
+      background:radial-gradient(circle, rgba(124,92,255,.22), transparent 62%);
+    }
+    .work-top{
+      display:flex; justify-content:space-between; align-items:start; gap:14px; margin-bottom:18px;
+    }
+    .work-title{ font-size:30px; }
+    .pill{
+      padding:10px 12px; border-radius:999px; font-size:13px; font-weight:800;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+      white-space:nowrap;
+    }
+    .work-card p{
+      color:var(--muted); margin-bottom:18px; line-height:1.75;
+    }
+    .tags{
+      display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px;
+    }
+    .tag{
+      padding:9px 12px; border-radius:999px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+      color:#e6ebf9; font-size:13px;
+    }
+
+    .features{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+    }
+    .feature{
+      padding:24px 18px; border-radius:24px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.08);
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+    .feature .icon{
+      font-size:28px; margin-bottom:12px;
+    }
+    .feature h3{
+      font-size:18px; margin-bottom:8px;
+    }
+    .feature p{
+      color:var(--muted); font-size:14px; line-height:1.65;
+    }
+
+    .cta{
+      padding-bottom:100px;
+    }
+    .cta-box{
+      position:relative; overflow:hidden;
+      padding:38px; border-radius:30px;
+      background:
+        linear-gradient(135deg, rgba(124,92,255,.18), rgba(34,211,238,.13)),
+        rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+    .cta-box:before{
+      content:"";
+      position:absolute; inset:auto auto -100px -80px; width:240px; height:240px;
+      border-radius:50%; background:rgba(124,92,255,.20); filter:blur(50px);
+    }
+    .cta-box:after{
+      content:"";
+      position:absolute; inset:-80px -70px auto auto; width:220px; height:220px;
+      border-radius:50%; background:rgba(34,211,238,.18); filter:blur(50px);
+    }
+    .cta-box > *{ position:relative; z-index:1; }
+    .cta-box h2{ font-size:clamp(30px,5vw,52px); margin-bottom:10px; letter-spacing:-.04em; }
+    .cta-box p{ max-width:720px; margin:0 auto; color:#d7deee; line-height:1.7; }
+    .contact-links{
+      display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:26px;
+    }
+
+    footer{
+      padding:28px 0 40px; text-align:center; color:#8f96a7; border-top:1px solid rgba(255,255,255,.05);
+    }
+
+    @media (max-width: 980px){
+      .hero{ grid-template-columns:1fr; padding-top:20px; }
+      .showcase{ order:-1; min-height:auto; }
+      .device{ transform:none; max-width:420px; margin:0 auto; }
+      .work-grid,.features,.hero-stats{ grid-template-columns:1fr; }
+      .nav-links a:not(.nav-cta){ display:none; }
+    }
+
+    @media (max-width: 560px){
+      .container{ width:min(94%, 94%); }
+      .nav{ padding:16px 0; }
+      .hero p{ font-size:16px; }
+      .btn{ width:100%; justify-content:center; }
+      .screen{ min-height:440px; }
+      .floating-chip{ font-size:12px; padding:10px 12px; }
+      .chip-one{ left:0; top:18px; }
+      .chip-two{ right:0; bottom:72px; }
+      .chip-three{ left:12px; bottom:14px; }
+      .work-title{ font-size:26px; }
+      .cta-box{ padding:28px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <div class="container">
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <span>SAHIL EDITS</span>
+      </div>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#why">Why Me</a>
+        <a href="#contact" class="nav-cta">WhatsApp</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Available for freelance editing projects</div>
+        <h1><span class="grad">Premium</span><br />Video Editing<br />That Holds Attention</h1>
+        <p>
+          I create fast, engaging, and visually clean edits for Reels, YouTube videos, and ad creatives.
+          My focus is simple: stronger hooks, smoother pacing, and edits that keep viewers watching.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/918639191712" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          <a class="btn btn-secondary" href="#work">Explore My Work</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>Reels</strong>
+            <span>Fast cuts, trend-aligned style, strong retention</span>
+          </div>
+          <div class="stat">
+            <strong>YouTube</strong>
+            <span>Story-driven pacing and clean flow</span>
+          </div>
+          <div class="stat">
+            <strong>Ads</strong>
+            <span>Attention-first edits for brand content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="device">
+          <div class="screen">
+            <div class="floating-chip chip-one">⚡ Fast Delivery</div>
+            <div class="floating-chip chip-two">🎬 Free Sample Edit</div>
+            <div class="floating-chip chip-three">🎯 Trend-Based Editing</div>
+
+            <div class="reel-card">
+              <div class="tiny">Featured Style</div>
+              <h3>High-retention edits for creators and brands</h3>
+              <p>
+                Hook-based structure, smooth transitions, beat sync, clean motion, and a premium
+                visual feel built for modern social media content.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <p>
+          Two Instagram pages that reflect my editing style across educational content, social visuals,
+          and creative ad-style edits.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-top">
+            <div>
+              <h3 class="work-title">TrainWithTuto</h3>
+            </div>
+            <div class="pill">Reels Editing</div>
+          </div>
+          <p>
+            Focused on educational and attention-grabbing reel content with fast cuts,
+            clear structure, engaging pacing, and beat-matched energy.
+          </p>
+          <div class="tags">
+            <span class="tag">Hook-Based Editing</span>
+            <span class="tag">Beat Sync</span>
+            <span class="tag">Retention Focus</span>
+            <span class="tag">Short-Form Content</span>
+          </div>
+          <a class="btn btn-primary" href="https://instagram.com/trainwithtuto" target="_blank" rel="noopener noreferrer">View Instagram</a>
+        </div>
+
+        <div class="work-card">
+          <div class="work-top">
+            <div>
+              <h3 class="work-title">BudgetHub.01</h3>
+            </div>
+            <div class="pill">Creative / Ads</div>
+          </div>
+          <p>
+            Creative edits built for social media presence, visual branding, and ad-style content
+            that feels clean, modern, and scroll-stopping.
+          </p>
+          <div class="tags">
+            <span class="tag">Ad Style</span>
+            <span class="tag">Creative Visuals</span>
+            <span class="tag">Brand Content</span>
+            <span class="tag">Social Media</span>
+          </div>
+          <a class="btn btn-primary" href="https://instagram.com/budgethub.01" target="_blank" rel="noopener noreferrer">View Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-head">
+        <h2>Why Clients Choose Me</h2>
+        <p>
+          I keep things simple: clear communication, fast turnaround, and editing choices that match
+          what performs well right now.
+        </p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <div class="icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Quick turnaround without losing quality or editing sharpness.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🎯</div>
+          <h3>Trend-Aware Editing</h3>
+          <p>Modern pacing, hooks, and content flow that fit current platforms.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💬</div>
+          <h3>Clear Communication</h3>
+          <p>Easy collaboration, quick updates, and a simple revision process.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🎬</div>
+          <h3>Free Sample Edit</h3>
+          <p>A strong way for clients to check style and fit before starting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="cta-box">
+        <h2>Let’s Build Something That Looks Premium</h2>
+        <p>
+          Need an editor for Reels, YouTube content, or ad creatives? Reach out directly and let’s discuss your project.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://wa.me/918639191712" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn-secondary" href="https://instagram.com/trainwithtuto" target="_blank" rel="noopener noreferrer">@trainwithtuto</a>
+          <a class="btn btn-secondary" href="https://instagram.com/budgethub.01" target="_blank" rel="noopener noreferrer">@budgethub.01</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Sahil • Video Editor
+    </footer>
+  </div>
+</body>
+</html>
